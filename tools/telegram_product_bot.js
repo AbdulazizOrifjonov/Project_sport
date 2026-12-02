@@ -63,7 +63,7 @@ function getGeminiApiKey() {
 
 async function aiEnrichFromImageAndCaption(imagePaths, caption, parsed) {
   const apiKey = getGeminiApiKey();
-  if (!apiKey || !imagePaths.length) return { usedAi: false, studioImages: imagePaths };
+  if (!imagePaths.length) return { usedAi: false, studioImages: imagePaths };
 
   const firstRel = imagePaths[0].replace(/^\/+/, '');
   const firstAbs = path.join(FRONTEND_DIR, 'public', firstRel);
@@ -72,8 +72,9 @@ async function aiEnrichFromImageAndCaption(imagePaths, caption, parsed) {
   const imgBase64 = fs.readFileSync(firstAbs).toString('base64');
   const mimeType = firstAbs.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg';
 
-  // 1. Gemini Vision: identify product, write clean Uzbek title/description, pick 1 of 3 main groups
-  try {
+  // 1. Gemini Vision (if API key present): identify product, write clean Uzbek title/description, pick 1 of 3 main groups
+  if (apiKey) {
+    try {
     const visionPrompt = `Siz O'zbekiston internet do'koni mahsulot mutaxassisisiz. Rasmga va foydalanuvchi yozuviga ("${caption}") qarab JSON qaytaring.
 Qat'iy qoidalar:
 - Barcha matnlar faqat sof O'zbek tilida (lotin yozuvida), imloviy xatosiz bo'lsin.
@@ -123,42 +124,63 @@ JSON format:
         parsed.specifications = [...currencySpec, ...info.specs];
       }
     }
-  } catch (e) {
-    console.warn('Gemini Vision warning:', e.message);
-  }
-
-  // 2. Gemini Image Generation: regenerate isolated center object on pure white #FFFFFF studio background
-  const studioImages = [...imagePaths];
-  try {
-    const imgPrompt = 'Isolate ONLY the main center product from this photo, standing straight upright facing the camera, centered on a pure solid white #FFFFFF background with generous margins. Remove all warehouse clutter, side objects, cardboard boxes, and background. Bright studio lighting, sharp focus, no text or watermarks.';
-    const iRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${apiKey}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{
-          parts: [
-            { inlineData: { mimeType, data: imgBase64 } },
-            { text: imgPrompt }
-          ]
-        }],
-        generationConfig: { responseModalities: ['IMAGE'] }
-      })
-    });
-    const iJson = await iRes.json();
-    const imgPart = iJson?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData && p.inlineData.data);
-    if (imgPart) {
-      const outExt = (imgPart.inlineData.mimeType || '').includes('png') ? 'png' : 'jpg';
-      const studioName = firstRel.replace(/^uploads\//, '').replace(/\.(jpe?g|png|webp)$/i, '') + `_studio.${outExt}`;
-      const studioAbs = path.join(UPLOADS_DIR, studioName);
-      fs.writeFileSync(studioAbs, Buffer.from(imgPart.inlineData.data, 'base64'));
-      studioImages[0] = `/uploads/${studioName}`;
-      console.log('AI Studio image generated:', studioImages[0]);
+    } catch (e) {
+      console.warn('Gemini Vision warning:', e.message);
     }
-  } catch (e) {
-    console.warn('Gemini Image Gen warning:', e.message);
   }
 
-  return { usedAi: true, studioImages };
+  // 2. Gemini Image Generation OR Local rembg fallback: pure white #FFFFFF studio background
+  const studioImages = [...imagePaths];
+  let studioReady = false;
+  if (apiKey) {
+    try {
+      const imgPrompt = 'Isolate ONLY the main center product from this photo, standing straight upright facing the camera, centered on a pure solid white #FFFFFF background with generous margins. Remove all warehouse clutter, side objects, cardboard boxes, and background. Bright studio lighting, sharp focus, no text or watermarks.';
+      const iRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${apiKey}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { inlineData: { mimeType, data: imgBase64 } },
+              { text: imgPrompt }
+            ]
+          }],
+          generationConfig: { responseModalities: ['IMAGE'] }
+        })
+      });
+      const iJson = await iRes.json();
+      const imgPart = iJson?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData && p.inlineData.data);
+      if (imgPart) {
+        const outExt = (imgPart.inlineData.mimeType || '').includes('png') ? 'png' : 'jpg';
+        const studioName = firstRel.replace(/^uploads\//, '').replace(/\.(jpe?g|png|webp)$/i, '') + `_studio.${outExt}`;
+        const studioAbs = path.join(UPLOADS_DIR, studioName);
+        fs.writeFileSync(studioAbs, Buffer.from(imgPart.inlineData.data, 'base64'));
+        studioImages[0] = `/uploads/${studioName}`;
+        studioReady = true;
+        console.log('AI Studio image generated:', studioImages[0]);
+      }
+    } catch (e) {
+      console.warn('Gemini Image Gen warning:', e.message);
+    }
+  }
+
+  if (!studioReady) {
+    try {
+      const bgName = firstRel.replace(/^uploads\//, '').replace(/\.(jpe?g|png|webp)$/i, '') + '-bgclean.jpg';
+      const bgAbs = path.join(UPLOADS_DIR, bgName);
+      const scriptAbs = path.join(__dirname, 'clean_one_bg.py');
+      execSync(`python "${scriptAbs}" "${firstAbs}" "${bgAbs}"`, { stdio: 'ignore', timeout: 60000 });
+      if (fs.existsSync(bgAbs)) {
+        studioImages[0] = `/uploads/${bgName}`;
+        studioReady = true;
+        console.log('Local rembg studio image generated:', studioImages[0]);
+      }
+    } catch (e) {
+      console.warn('Local rembg warning:', e.message);
+    }
+  }
+
+  return { usedAi: studioReady, studioImages };
 }
 
 // 3 TA KATTA YO'NALISH TOIFALARI
