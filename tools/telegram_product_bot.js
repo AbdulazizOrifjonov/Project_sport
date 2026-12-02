@@ -47,6 +47,120 @@ const TELEGRAM_FILE_API = `https://api.telegram.org/file/bot${BOT_TOKEN}`;
 
 const USD_RATE = 12850; // 1 USD = 12,850 UZS
 
+function getGeminiApiKey() {
+  if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY.trim();
+  for (const envPath of [path.join(ROOT_DIR, '.env'), path.join(FRONTEND_DIR, '.env')]) {
+    try {
+      if (fs.existsSync(envPath)) {
+        const content = fs.readFileSync(envPath, 'utf8');
+        const m = content.match(/^GEMINI_API_KEY\s*=\s*(.+)$/m);
+        if (m && m[1].trim()) return m[1].trim().replace(/^['"]|['"]$/g, '');
+      }
+    } catch (_) {}
+  }
+  return '';
+}
+
+async function aiEnrichFromImageAndCaption(imagePaths, caption, parsed) {
+  const apiKey = getGeminiApiKey();
+  if (!apiKey || !imagePaths.length) return { usedAi: false, studioImages: imagePaths };
+
+  const firstRel = imagePaths[0].replace(/^\/+/, '');
+  const firstAbs = path.join(FRONTEND_DIR, 'public', firstRel);
+  if (!fs.existsSync(firstAbs)) return { usedAi: false, studioImages: imagePaths };
+
+  const imgBase64 = fs.readFileSync(firstAbs).toString('base64');
+  const mimeType = firstAbs.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg';
+
+  // 1. Gemini Vision: identify product, write clean Uzbek title/description, pick 1 of 3 main groups
+  try {
+    const visionPrompt = `Siz O'zbekiston internet do'koni mahsulot mutaxassisisiz. Rasmga va foydalanuvchi yozuviga ("${caption}") qarab JSON qaytaring.
+Qat'iy qoidalar:
+- Barcha matnlar faqat sof O'zbek tilida (lotin yozuvida), imloviy xatosiz bo'lsin.
+- Narxni o'zgartirmang.
+- mainGroup faqat shu 3 tadan biri bo'lsin: "yol" (yo'l qurilish, konus, bordyur, to'siq, ustun, dempfer, migalka), "sport" (trenajyor, yugurish yo'lakchasi, batut, belanchak, samokat, massajyor, turnik), "qurilish" (drel, shurupovyort, balgarka, arra, isitgich, mebel, boshqa asboblar).
+JSON format:
+{"title":"To'liq o'zbekcha mahsulot nomi (o'lcham/og'irlik/xususiyatlari bilan)","mainGroup":"yol|sport|qurilish","brand":"Brend yoki Original Brand","description":"2-3 gapli professional o'zbekcha tavsif","specs":[{"label":"Xususiyat","value":"Qiymat"}]}`;
+
+    const vRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{
+          parts: [
+            { inlineData: { mimeType, data: imgBase64 } },
+            { text: visionPrompt }
+          ]
+        }],
+        generationConfig: { responseMimeType: 'application/json' }
+      })
+    });
+    const vJson = await vRes.json();
+    const rawJsonText = vJson?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (rawJsonText) {
+      const info = JSON.parse(rawJsonText);
+      if (info.title) parsed.title = info.title;
+      if (info.description) parsed.description = info.description;
+      if (info.brand) parsed.brand = info.brand;
+      if (info.mainGroup === 'yol') {
+        parsed.category = 'Yo‘l qurilish mahsulotlari';
+        parsed.categorySlug = 'yol-xavfsizligi';
+        parsed.department = 'yol-harakati';
+        parsed.departmentName = 'Yo‘l qurilish mahsulotlari';
+      } else if (info.mainGroup === 'sport') {
+        parsed.category = 'Sportga oid mahsulotlar';
+        parsed.categorySlug = 'trenajorlar';
+        parsed.department = 'sport';
+        parsed.departmentName = 'Sportga oid mahsulotlar';
+      } else if (info.mainGroup === 'qurilish') {
+        parsed.category = 'Qurilish asbob-uskunalari';
+        parsed.categorySlug = 'drellar-shurupovyortlar';
+        parsed.department = 'uskunalar';
+        parsed.departmentName = 'Qurilish asbob-uskunalari';
+      }
+      if (Array.isArray(info.specs) && info.specs.length > 0) {
+        const currencySpec = parsed.currency === 'USD' ? [{ label: 'Valyuta', value: 'USD ($)' }] : [];
+        parsed.specifications = [...currencySpec, ...info.specs];
+      }
+    }
+  } catch (e) {
+    console.warn('Gemini Vision warning:', e.message);
+  }
+
+  // 2. Gemini Image Generation: regenerate isolated center object on pure white #FFFFFF studio background
+  const studioImages = [...imagePaths];
+  try {
+    const imgPrompt = 'Isolate ONLY the main center product from this photo, standing straight upright facing the camera, centered on a pure solid white #FFFFFF background with generous margins. Remove all warehouse clutter, side objects, cardboard boxes, and background. Bright studio lighting, sharp focus, no text or watermarks.';
+    const iRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${apiKey}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{
+          parts: [
+            { inlineData: { mimeType, data: imgBase64 } },
+            { text: imgPrompt }
+          ]
+        }],
+        generationConfig: { responseModalities: ['IMAGE'] }
+      })
+    });
+    const iJson = await iRes.json();
+    const imgPart = iJson?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData && p.inlineData.data);
+    if (imgPart) {
+      const outExt = (imgPart.inlineData.mimeType || '').includes('png') ? 'png' : 'jpg';
+      const studioName = firstRel.replace(/^uploads\//, '').replace(/\.(jpe?g|png|webp)$/i, '') + `_studio.${outExt}`;
+      const studioAbs = path.join(UPLOADS_DIR, studioName);
+      fs.writeFileSync(studioAbs, Buffer.from(imgPart.inlineData.data, 'base64'));
+      studioImages[0] = `/uploads/${studioName}`;
+      console.log('AI Studio image generated:', studioImages[0]);
+    }
+  } catch (e) {
+    console.warn('Gemini Image Gen warning:', e.message);
+  }
+
+  return { usedAi: true, studioImages };
+}
+
 // 3 TA KATTA YO'NALISH TOIFALARI
 const CATEGORIES = [
   // 1. ASBOB-USKUNALAR & QURILISH TEXNIKASI
@@ -1074,8 +1188,11 @@ async function processMediaGroup(key, groupData) {
   // 1. Parse product info with knowledge base enrichment
   const parsed = parseProductInfo(caption);
 
+  // 1.5 AI Vision + Studio White-Background Regeneration (if GEMINI_API_KEY is configured)
+  const { usedAi, studioImages } = await aiEnrichFromImageAndCaption(downloadedImages, caption, parsed);
+
   // 2. Save or update product
-  const { isUpdate, product } = saveOrUpdateProduct(parsed, downloadedImages);
+  const { isUpdate, product } = saveOrUpdateProduct(parsed, studioImages);
 
   // 3. Sync to Supabase
   await syncProductToSupabase(product);
@@ -1100,8 +1217,10 @@ async function processMediaGroup(key, groupData) {
           `💰 <b>Narxi:</b> ${priceText}\n` +
           `${deptEmoji} <b>Toifa:</b> ${product.category}\n` +
           `🏷 <b>Brend:</b> ${product.brand}\n` +
-          `🖼 <b>Galereya:</b> ${downloadedImages.length} ta rasm to‘liq biriktirildi\n\n` +
-          `🚀 <b>Saytda jonli chiqdi:</b> To‘liq professional tavsif va xususiyatlari bilan kartochka ochildi!`
+          `🖼 <b>Galereya:</b> ${studioImages.length} ta rasm ${usedAi ? '(AI studiya oq fon ✨)' : '(oddiy rasm)'}\n\n` +
+          (usedAi
+            ? `🚀 <b>Saytda jonli chiqdi:</b> Rasm oq fonga o‘tkazildi va rasmga qarab to‘liq o‘zbekcha nom yozildi!`
+            : `⚠️ <i>Eslatma: Avtomatik oq fon va rasmga qarab nom qo‘yish uchun <code>.env</code> fayliga <code>GEMINI_API_KEY</code> qo‘shing.</i>`)
   });
 }
 
