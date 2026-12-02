@@ -1133,7 +1133,25 @@ async function handleUpdate(update) {
 
   const chatId = msg.chat.id;
   const rawText = (msg.text || '').trim();
-  const caption = (msg.caption || '').trim();
+  let effectiveCaption = (msg.caption || '').trim();
+
+  // Helper to extract photo/image document from any message
+  const extractPhotoObj = (m) => {
+    if (!m) return null;
+    if (m.photo && m.photo.length > 0) {
+      return { ...m.photo[m.photo.length - 1], _ext: 'jpg' };
+    }
+    if (
+      m.document &&
+      ((m.document.mime_type && m.document.mime_type.startsWith('image/')) ||
+        /\.(jpe?g|png|webp)$/i.test(m.document.file_name || ''))
+    ) {
+      const extMatch = (m.document.file_name || '').match(/\.(jpe?g|png|webp)$/i);
+      const ext = extMatch ? extMatch[1].toLowerCase().replace('jpeg', 'jpg') : 'jpg';
+      return { ...m.document, _ext: ext };
+    }
+    return null;
+  };
 
   // 1. /clear command
   if (rawText === '/clear' || rawText === '/delete_all' || rawText === '/tozala') {
@@ -1169,25 +1187,29 @@ async function handleUpdate(update) {
     return;
   }
 
-  // 3. Extract image from either msg.photo OR uncompressed msg.document (file image)
-  let photoObj = null;
-  if (msg.photo && msg.photo.length > 0) {
-    photoObj = { ...msg.photo[msg.photo.length - 1], _ext: 'jpg' };
-  } else if (
-    msg.document &&
-    ((msg.document.mime_type && msg.document.mime_type.startsWith('image/')) ||
-      /\.(jpe?g|png|webp)$/i.test(msg.document.file_name || ''))
-  ) {
-    const extMatch = (msg.document.file_name || '').match(/\.(jpe?g|png|webp)$/i);
-    const ext = extMatch ? extMatch[1].toLowerCase().replace('jpeg', 'jpg') : 'jpg';
-    photoObj = { ...msg.document, _ext: ext };
+  // 3. Extract image from msg, OR msg.reply_to_message, OR last photo in this chat
+  let photoObj = extractPhotoObj(msg);
+  if (!photoObj && msg.reply_to_message) {
+    const replyPhoto = extractPhotoObj(msg.reply_to_message);
+    if (replyPhoto) {
+      photoObj = replyPhoto;
+      effectiveCaption = rawText || effectiveCaption || (msg.reply_to_message.caption || '').trim();
+    }
+  }
+  if (!photoObj && rawText && global.__lastPhotoByChat?.has(chatId)) {
+    const priceTest = extractPriceAndTitle(rawText);
+    if (priceTest && priceTest.price > 0) {
+      photoObj = global.__lastPhotoByChat.get(chatId);
+      effectiveCaption = rawText;
+      global.__lastPhotoByChat.delete(chatId);
+    }
   }
 
   if (!photoObj) {
     await sendTelegram('sendMessage', {
       chat_id: chatId,
       parse_mode: 'HTML',
-      text: `❌ <b>Faqat matn qabul qilinmaydi!</b>\n\nIltimos, mahsulot <b>rasmini</b> (yoki fayl ko‘rinishidagi tiniq rasmini) narxi bilan birga yuboring.`
+      text: `❌ <b>Rasm topilmadi!</b>\n\nIltimos, mahsulot <b>rasmini</b> narxi bilan birga yuboring yoki oldingi rasmga <b>Reply</b> qilib narxini yozing (masalan: <code>6$</code> yoki <code>10$ 3.2 kg 75 sm</code>).`
     });
     return;
   }
@@ -1199,14 +1221,14 @@ async function handleUpdate(update) {
     if (mediaGroupBuffer.has(mediaGroupId)) {
       const group = mediaGroupBuffer.get(mediaGroupId);
       group.photos.push(photoObj);
-      if (caption) group.caption = caption;
+      if (effectiveCaption) group.caption = effectiveCaption;
       clearTimeout(group.timer);
       group.timer = setTimeout(() => processMediaGroup(mediaGroupId, group), 1800);
     } else {
       const group = {
         chatId,
         photos: [photoObj],
-        caption: caption,
+        caption: effectiveCaption,
         timer: null
       };
       group.timer = setTimeout(() => processMediaGroup(mediaGroupId, group), 1800);
@@ -1215,29 +1237,32 @@ async function handleUpdate(update) {
     return;
   }
 
-  // 4. CHECK STRICT RULE: SINGLE PHOTO/FILE WITHOUT CAPTION
-  if (!caption) {
+  // 4. SINGLE PHOTO/FILE WITHOUT CAPTION -> Save in memory so user can reply or send price right after!
+  if (!effectiveCaption) {
+    if (!global.__lastPhotoByChat) global.__lastPhotoByChat = new Map();
+    global.__lastPhotoByChat.set(chatId, photoObj);
     await sendTelegram('sendMessage', {
       chat_id: chatId,
       parse_mode: 'HTML',
-      text: `❌ <b>Faqat rasm qabul qilinmaydi!</b>\n\nIltimos, rasm tagiga mahsulot <b>narxini</b> yozib yuboring (masalan: <code>750 ming</code>, <code>130 000 so‘m</code> yoki <code>$35</code>).`
+      text: `📸 <b>Rasm qabul qilindi!</b>\n\nEndi shu rasmga <b>Reply</b> qilib (yoki keyingi xabarda) narxini yozing (masalan: <code>6$</code>, <code>10$ 3.2 kg 75 sm</code> yoki <code>750 ming</code>).`
     });
     return;
   }
 
   // 5. CHECK STRICT RULE: CAPTION MUST HAVE A PRICE
-  const priceCheck = extractPriceAndTitle(caption);
+  const priceCheck = extractPriceAndTitle(effectiveCaption);
   if (!priceCheck || priceCheck.price <= 0) {
     await sendTelegram('sendMessage', {
       chat_id: chatId,
       parse_mode: 'HTML',
-      text: `⚠️ <b>Mahsulot narxi topilmadi!</b>\n\nIltimos, rasm tagiga mahsulot narxini yozing (masalan: <code>750 ming</code>, <code>130 000 so‘m</code> yoki <code>$25</code>).`
+      text: `⚠️ <b>Mahsulot narxi topilmadi!</b>\n\nIltimos, rasm tagiga (yoki Reply qilib) narxini yozing (masalan: <code>6$</code>, <code>10$ 3.2 kg 75 sm</code> yoki <code>750 ming</code>).`
     });
     return;
   }
 
   // 6. PHOTO OR IMAGE FILE IS VALID AND HAS PRICE -> PROCESS!
   const largestPhoto = photoObj;
+  const caption = effectiveCaption;
 
   // SINGLE PHOTO
   const userKey = `user_${chatId}`;
