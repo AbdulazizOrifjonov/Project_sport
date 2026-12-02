@@ -87,6 +87,59 @@ export const defaultCategories = [
 
 export const defaultProducts = [
   {
+    "_id": "prod_egiluvchan-yo-l-ustuni-stolbik-60-sm-nur-qaytaruvchi-tasmali-6310",
+    "id": "prod_egiluvchan-yo-l-ustuni-stolbik-60-sm-nur-qaytaruvchi-tasmali-6310",
+    "title": "Egiluvchan Yo‘l Ustuni (Stolbik 60 sm, Nur Qaytaruvchi Tasmali)",
+    "slug": "egiluvchan-yo-l-ustuni-stolbik-60-sm-nur-qaytaruvchi-tasmali-6310",
+    "sku": "NSB-176310",
+    "price": 6,
+    "currency": "USD",
+    "oldPrice": 0,
+    "old_price": 0,
+    "discountPercent": 0,
+    "discount_percent": 0,
+    "category": "Sun‘iy Notekislik & Ustunlar",
+    "category_slug": "suniy-notekislik",
+    "categorySlug": "suniy-notekislik",
+    "department": "yol-harakati",
+    "departmentName": "Yo‘l & Harakat Xavfsizligi",
+    "subcategory": "",
+    "brand": "SafeRoad",
+    "stock": 25,
+    "inStock": true,
+    "in_stock": true,
+    "rating": 5,
+    "reviews_count": 0,
+    "images": [
+      "/uploads/prod-173235_1.jpg"
+    ],
+    "is_bestseller": false,
+    "is_new_arrival": true,
+    "is_weekly_deal": false,
+    "variantLabel": "",
+    "variants": [],
+    "description": "Avtomobil oqimini ajratish va parkovka zonalarini belgilash uchun 60 sm balandlikdagi egiluvchan yo‘l stolbiki. Zarbadan keyin sinmaydi va o‘z holatiga qaytadi.",
+    "specifications": [
+      {
+        "label": "Balandligi",
+        "value": "60 sm"
+      },
+      {
+        "label": "Materiali",
+        "value": "Egiluvchan elastik poliuretan"
+      },
+      {
+        "label": "Nur qaytarish",
+        "value": "Yuqori intensivlikdagi nur qaytaruvchi tasma"
+      },
+      {
+        "label": "Valyuta",
+        "value": "USD ($)"
+      }
+    ],
+    "created_at": "2026-12-02T17:22:56.311Z"
+  },
+  {
     "_id": "prod_yo-l-harakati-xavfsizlik-konusi-tpu-75-sm-egiluvchan-nur-qaytaruvchi-tasmali-1558",
     "id": "prod_yo-l-harakati-xavfsizlik-konusi-tpu-75-sm-egiluvchan-nur-qaytaruvchi-tasmali-1558",
     "title": "Yo‘l harakati xavfsizlik konusi TPU 75 sm (Egiluvchan, nur qaytaruvchi tasmali)",
