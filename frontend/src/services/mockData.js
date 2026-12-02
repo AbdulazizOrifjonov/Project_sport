@@ -87,6 +87,621 @@ export const defaultCategories = [
 
 export const defaultProducts = [
   {
+    "_id": "prod_egiluvchan-yo-l-ustuni-stolbik-60-sm-nur-qaytaruvchi-tasmali-2703",
+    "id": "prod_egiluvchan-yo-l-ustuni-stolbik-60-sm-nur-qaytaruvchi-tasmali-2703",
+    "title": "Egiluvchan Yo‘l Ustuni (Stolbik 60 sm, Nur Qaytaruvchi Tasmali)",
+    "slug": "egiluvchan-yo-l-ustuni-stolbik-60-sm-nur-qaytaruvchi-tasmali-2703",
+    "sku": "NSB-922703",
+    "price": 6,
+    "currency": "USD",
+    "oldPrice": 0,
+    "old_price": 0,
+    "discountPercent": 0,
+    "discount_percent": 0,
+    "category": "Sun‘iy Notekislik & Ustunlar",
+    "category_slug": "suniy-notekislik",
+    "categorySlug": "suniy-notekislik",
+    "department": "yol-harakati",
+    "departmentName": "Yo‘l & Harakat Xavfsizligi",
+    "subcategory": "",
+    "brand": "SafeRoad",
+    "stock": 25,
+    "inStock": true,
+    "in_stock": true,
+    "rating": 5,
+    "reviews_count": 0,
+    "images": [
+      "/uploads/prod-921839_1.jpg"
+    ],
+    "is_bestseller": false,
+    "is_new_arrival": true,
+    "is_weekly_deal": false,
+    "variantLabel": "",
+    "variants": [],
+    "description": "Avtomobil oqimini ajratish va parkovka zonalarini belgilash uchun 60 sm balandlikdagi egiluvchan yo‘l stolbiki. Zarbadan keyin sinmaydi va o‘z holatiga qaytadi.",
+    "specifications": [
+      {
+        "label": "Balandligi",
+        "value": "60 sm"
+      },
+      {
+        "label": "Materiali",
+        "value": "Egiluvchan elastik poliuretan"
+      },
+      {
+        "label": "Nur qaytarish",
+        "value": "Yuqori intensivlikdagi nur qaytaruvchi tasma"
+      },
+      {
+        "label": "Valyuta",
+        "value": "USD ($)"
+      }
+    ],
+    "created_at": "2026-12-02T17:35:22.703Z"
+  },
+  {
+    "_id": "prod_egiluvchan-yo-l-ustuni-stolbik-75-sm-nur-qaytaruvchi-tasmali-2667",
+    "id": "prod_egiluvchan-yo-l-ustuni-stolbik-75-sm-nur-qaytaruvchi-tasmali-2667",
+    "title": "Egiluvchan Yo‘l Ustuni (Stolbik 75 sm, Nur Qaytaruvchi Tasmali)",
+    "slug": "egiluvchan-yo-l-ustuni-stolbik-75-sm-nur-qaytaruvchi-tasmali-2667",
+    "sku": "NSB-922667",
+    "price": 9,
+    "currency": "USD",
+    "oldPrice": 0,
+    "old_price": 0,
+    "discountPercent": 0,
+    "discount_percent": 0,
+    "category": "Sun‘iy Notekislik & Ustunlar",
+    "category_slug": "suniy-notekislik",
+    "categorySlug": "suniy-notekislik",
+    "department": "yol-harakati",
+    "departmentName": "Yo‘l & Harakat Xavfsizligi",
+    "subcategory": "",
+    "brand": "SafeRoad",
+    "stock": 25,
+    "inStock": true,
+    "in_stock": true,
+    "rating": 5,
+    "reviews_count": 0,
+    "images": [
+      "/uploads/prod-921774_1.jpg"
+    ],
+    "is_bestseller": false,
+    "is_new_arrival": true,
+    "is_weekly_deal": false,
+    "variantLabel": "",
+    "variants": [],
+    "description": "Avtomobil oqimini ajratish va parkovka zonalarini belgilash uchun 75 sm balandlikdagi egiluvchan yo‘l stolbiki. Zarbadan keyin sinmaydi va o‘z holatiga qaytadi.",
+    "specifications": [
+      {
+        "label": "Balandligi",
+        "value": "75 sm"
+      },
+      {
+        "label": "Materiali",
+        "value": "Egiluvchan elastik poliuretan"
+      },
+      {
+        "label": "Nur qaytarish",
+        "value": "Yuqori intensivlikdagi nur qaytaruvchi tasma"
+      },
+      {
+        "label": "Valyuta",
+        "value": "USD ($)"
+      }
+    ],
+    "created_at": "2026-12-02T17:35:22.667Z"
+  },
+  {
+    "_id": "prod_egiluvchan-yo-l-ustuni-stolbik-50-sm-nur-qaytaruvchi-tasmali-2632",
+    "id": "prod_egiluvchan-yo-l-ustuni-stolbik-50-sm-nur-qaytaruvchi-tasmali-2632",
+    "title": "Egiluvchan Yo‘l Ustuni (Stolbik 50 sm, Nur Qaytaruvchi Tasmali)",
+    "slug": "egiluvchan-yo-l-ustuni-stolbik-50-sm-nur-qaytaruvchi-tasmali-2632",
+    "sku": "NSB-922632",
+    "price": 6,
+    "currency": "USD",
+    "oldPrice": 0,
+    "old_price": 0,
+    "discountPercent": 0,
+    "discount_percent": 0,
+    "category": "Sun‘iy Notekislik & Ustunlar",
+    "category_slug": "suniy-notekislik",
+    "categorySlug": "suniy-notekislik",
+    "department": "yol-harakati",
+    "departmentName": "Yo‘l & Harakat Xavfsizligi",
+    "subcategory": "",
+    "brand": "SafeRoad",
+    "stock": 25,
+    "inStock": true,
+    "in_stock": true,
+    "rating": 5,
+    "reviews_count": 0,
+    "images": [
+      "/uploads/prod-921810_1.jpg"
+    ],
+    "is_bestseller": false,
+    "is_new_arrival": true,
+    "is_weekly_deal": false,
+    "variantLabel": "",
+    "variants": [],
+    "description": "Avtomobil oqimini ajratish va parkovka zonalarini belgilash uchun 50 sm balandlikdagi egiluvchan yo‘l stolbiki. Zarbadan keyin sinmaydi va o‘z holatiga qaytadi.",
+    "specifications": [
+      {
+        "label": "Balandligi",
+        "value": "50 sm"
+      },
+      {
+        "label": "Materiali",
+        "value": "Egiluvchan elastik poliuretan"
+      },
+      {
+        "label": "Nur qaytarish",
+        "value": "Yuqori intensivlikdagi nur qaytaruvchi tasma"
+      },
+      {
+        "label": "Valyuta",
+        "value": "USD ($)"
+      }
+    ],
+    "created_at": "2026-12-02T17:35:22.632Z"
+  },
+  {
+    "_id": "prod_egiluvchan-yo-l-ustuni-stolbik-75-sm-nur-qaytaruvchi-tasmali-2486",
+    "id": "prod_egiluvchan-yo-l-ustuni-stolbik-75-sm-nur-qaytaruvchi-tasmali-2486",
+    "title": "Egiluvchan Yo‘l Ustuni (Stolbik 75 sm, Nur Qaytaruvchi Tasmali)",
+    "slug": "egiluvchan-yo-l-ustuni-stolbik-75-sm-nur-qaytaruvchi-tasmali-2486",
+    "sku": "NSB-922486",
+    "price": 11,
+    "currency": "USD",
+    "oldPrice": 0,
+    "old_price": 0,
+    "discountPercent": 0,
+    "discount_percent": 0,
+    "category": "Sun‘iy Notekislik & Ustunlar",
+    "category_slug": "suniy-notekislik",
+    "categorySlug": "suniy-notekislik",
+    "department": "yol-harakati",
+    "departmentName": "Yo‘l & Harakat Xavfsizligi",
+    "subcategory": "",
+    "brand": "SafeRoad",
+    "stock": 25,
+    "inStock": true,
+    "in_stock": true,
+    "rating": 5,
+    "reviews_count": 0,
+    "images": [
+      "/uploads/prod-921772_1.jpg"
+    ],
+    "is_bestseller": false,
+    "is_new_arrival": true,
+    "is_weekly_deal": false,
+    "variantLabel": "",
+    "variants": [],
+    "description": "Avtomobil oqimini ajratish va parkovka zonalarini belgilash uchun 75 sm balandlikdagi egiluvchan yo‘l stolbiki. Zarbadan keyin sinmaydi va o‘z holatiga qaytadi.",
+    "specifications": [
+      {
+        "label": "Balandligi",
+        "value": "75 sm"
+      },
+      {
+        "label": "Materiali",
+        "value": "Egiluvchan elastik poliuretan"
+      },
+      {
+        "label": "Nur qaytarish",
+        "value": "Yuqori intensivlikdagi nur qaytaruvchi tasma"
+      },
+      {
+        "label": "Valyuta",
+        "value": "USD ($)"
+      }
+    ],
+    "created_at": "2026-12-02T17:35:22.486Z"
+  },
+  {
+    "_id": "prod_egiluvchan-yo-l-ustuni-stolbik-80-sm-nur-qaytaruvchi-tasmali-2401",
+    "id": "prod_egiluvchan-yo-l-ustuni-stolbik-80-sm-nur-qaytaruvchi-tasmali-2401",
+    "title": "Egiluvchan Yo‘l Ustuni (Stolbik 80 sm, Nur Qaytaruvchi Tasmali)",
+    "slug": "egiluvchan-yo-l-ustuni-stolbik-80-sm-nur-qaytaruvchi-tasmali-2401",
+    "sku": "NSB-922402",
+    "price": 25,
+    "currency": "USD",
+    "oldPrice": 0,
+    "old_price": 0,
+    "discountPercent": 0,
+    "discount_percent": 0,
+    "category": "Sun‘iy Notekislik & Ustunlar",
+    "category_slug": "suniy-notekislik",
+    "categorySlug": "suniy-notekislik",
+    "department": "yol-harakati",
+    "departmentName": "Yo‘l & Harakat Xavfsizligi",
+    "subcategory": "",
+    "brand": "SafeRoad",
+    "stock": 25,
+    "inStock": true,
+    "in_stock": true,
+    "rating": 5,
+    "reviews_count": 0,
+    "images": [
+      "/uploads/prod-921240_1.jpg"
+    ],
+    "is_bestseller": false,
+    "is_new_arrival": true,
+    "is_weekly_deal": false,
+    "variantLabel": "",
+    "variants": [],
+    "description": "Avtomobil oqimini ajratish va parkovka zonalarini belgilash uchun 80 sm balandlikdagi egiluvchan yo‘l stolbiki. Zarbadan keyin sinmaydi va o‘z holatiga qaytadi.",
+    "specifications": [
+      {
+        "label": "Balandligi",
+        "value": "80 sm"
+      },
+      {
+        "label": "Materiali",
+        "value": "Egiluvchan elastik poliuretan"
+      },
+      {
+        "label": "Nur qaytarish",
+        "value": "Yuqori intensivlikdagi nur qaytaruvchi tasma"
+      },
+      {
+        "label": "Valyuta",
+        "value": "USD ($)"
+      }
+    ],
+    "created_at": "2026-12-02T17:35:22.402Z"
+  },
+  {
+    "_id": "prod_yo-l-harakati-xavfsizlik-konusi-tpu-75-sm-egiluvchan-nur-qaytaruvchi-tasmali-1749",
+    "id": "prod_yo-l-harakati-xavfsizlik-konusi-tpu-75-sm-egiluvchan-nur-qaytaruvchi-tasmali-1749",
+    "title": "Yo‘l harakati xavfsizlik konusi TPU 75 sm (Egiluvchan, nur qaytaruvchi tasmali)",
+    "slug": "yo-l-harakati-xavfsizlik-konusi-tpu-75-sm-egiluvchan-nur-qaytaruvchi-tasmali-1749",
+    "sku": "NSB-921750",
+    "price": 13,
+    "currency": "USD",
+    "oldPrice": 0,
+    "old_price": 0,
+    "discountPercent": 0,
+    "discount_percent": 0,
+    "category": "Yo‘l Konuslari & To‘siqlar",
+    "category_slug": "yol-konuslari",
+    "categorySlug": "yol-konuslari",
+    "department": "yol-harakati",
+    "departmentName": "Yo‘l & Harakat Xavfsizligi",
+    "subcategory": "",
+    "brand": "RoadSafety Pro",
+    "stock": 25,
+    "inStock": true,
+    "in_stock": true,
+    "rating": 5,
+    "reviews_count": 0,
+    "images": [
+      "/uploads/prod-918096_1.jpg"
+    ],
+    "is_bestseller": false,
+    "is_new_arrival": true,
+    "is_weekly_deal": false,
+    "variantLabel": "",
+    "variants": [],
+    "description": "Avtomobil harakati va yo‘l ta'mirlash xavfsizligi uchun maxsus elastik TPU egiluvchan konusi. Avtomobil bosib ketganda sinmaydi va o‘z holatiga qaytadi. Yuqori sifatli nur qaytaruvchi lentalar bilan tunda ham uzoqdan aniq ko‘rinadi.",
+    "specifications": [
+      {
+        "label": "Balandligi",
+        "value": "75 sm"
+      },
+      {
+        "label": "Materiali",
+        "value": "TPU (Yuqori elastik poliuretan)"
+      },
+      {
+        "label": "Ko‘rinuvchanlik",
+        "value": "3M nur qaytaruvchi tasmalar"
+      },
+      {
+        "label": "Chidamlilik",
+        "value": "Avtomobil bosib ketishiga chidamli"
+      },
+      {
+        "label": "Qo‘llanishi",
+        "value": "Yo‘l ta'miri, avtomaktab, parkovka va xavfsizlik"
+      },
+      {
+        "label": "Valyuta",
+        "value": "USD ($)"
+      }
+    ],
+    "created_at": "2026-12-02T17:35:21.750Z"
+  },
+  {
+    "_id": "prod_egiluvchan-yo-l-ustuni-stolbik-75-sm-nur-qaytaruvchi-tasmali-1404",
+    "id": "prod_egiluvchan-yo-l-ustuni-stolbik-75-sm-nur-qaytaruvchi-tasmali-1404",
+    "title": "Egiluvchan Yo‘l Ustuni (Stolbik 75 sm, Nur Qaytaruvchi Tasmali)",
+    "slug": "egiluvchan-yo-l-ustuni-stolbik-75-sm-nur-qaytaruvchi-tasmali-1404",
+    "sku": "NSB-921404",
+    "price": 9,
+    "currency": "USD",
+    "oldPrice": 0,
+    "old_price": 0,
+    "discountPercent": 0,
+    "discount_percent": 0,
+    "category": "Sun‘iy Notekislik & Ustunlar",
+    "category_slug": "suniy-notekislik",
+    "categorySlug": "suniy-notekislik",
+    "department": "yol-harakati",
+    "departmentName": "Yo‘l & Harakat Xavfsizligi",
+    "subcategory": "",
+    "brand": "SafeRoad",
+    "stock": 25,
+    "inStock": true,
+    "in_stock": true,
+    "rating": 5,
+    "reviews_count": 0,
+    "images": [
+      "/uploads/prod-918164_1.jpg"
+    ],
+    "is_bestseller": false,
+    "is_new_arrival": true,
+    "is_weekly_deal": false,
+    "variantLabel": "",
+    "variants": [],
+    "description": "Avtomobil oqimini ajratish va parkovka zonalarini belgilash uchun 75 sm balandlikdagi egiluvchan yo‘l stolbiki. Zarbadan keyin sinmaydi va o‘z holatiga qaytadi.",
+    "specifications": [
+      {
+        "label": "Balandligi",
+        "value": "75 sm"
+      },
+      {
+        "label": "Materiali",
+        "value": "Egiluvchan elastik poliuretan"
+      },
+      {
+        "label": "Nur qaytarish",
+        "value": "Yuqori intensivlikdagi nur qaytaruvchi tasma"
+      },
+      {
+        "label": "Valyuta",
+        "value": "USD ($)"
+      }
+    ],
+    "created_at": "2026-12-02T17:35:21.405Z"
+  },
+  {
+    "_id": "prod_drellar-shurupovyortlar-mahsuloti-1143",
+    "id": "prod_drellar-shurupovyortlar-mahsuloti-1143",
+    "title": "Drellar & Shurupovyortlar Mahsuloti",
+    "slug": "drellar-shurupovyortlar-mahsuloti-1143",
+    "sku": "NSB-921143",
+    "price": 6,
+    "currency": "USD",
+    "oldPrice": 0,
+    "old_price": 0,
+    "discountPercent": 0,
+    "discount_percent": 0,
+    "category": "Drellar & Shurupovyortlar",
+    "category_slug": "drellar-shurupovyort",
+    "categorySlug": "drellar-shurupovyort",
+    "department": "uskunalar",
+    "departmentName": "Asbob-Uskunalar & Qurilish",
+    "subcategory": "",
+    "brand": "Original Brand",
+    "stock": 25,
+    "inStock": true,
+    "in_stock": true,
+    "rating": 5,
+    "reviews_count": 0,
+    "images": [
+      "/uploads/prod-917853_1.jpg"
+    ],
+    "is_bestseller": false,
+    "is_new_arrival": true,
+    "is_weekly_deal": false,
+    "variantLabel": "",
+    "variants": [],
+    "description": "Drellar & Shurupovyortlar Mahsuloti - sertifikatlangan, yuqori chidamli va sifatli mahsulot. Buxoro va butun O‘zbekiston bo‘ylab tezkor yetkazib berish xizmati mavjud.",
+    "specifications": [
+      {
+        "label": "Yo‘nalish",
+        "value": "Asbob-Uskunalar & Qurilish"
+      },
+      {
+        "label": "Toifa",
+        "value": "Drellar & Shurupovyortlar"
+      },
+      {
+        "label": "Brend",
+        "value": "Original Brand"
+      },
+      {
+        "label": "Holati",
+        "value": "Yangi / Kafolatli"
+      },
+      {
+        "label": "Yetkazib berish",
+        "value": "Buxoro va O‘zbekiston bo‘ylab tezkor"
+      },
+      {
+        "label": "Valyuta",
+        "value": "USD ($)"
+      }
+    ],
+    "created_at": "2026-12-02T17:35:21.143Z"
+  },
+  {
+    "_id": "prod_egiluvchan-yo-l-ustuni-stolbik-75-sm-nur-qaytaruvchi-tasmali-1083",
+    "id": "prod_egiluvchan-yo-l-ustuni-stolbik-75-sm-nur-qaytaruvchi-tasmali-1083",
+    "title": "Egiluvchan Yo‘l Ustuni (Stolbik 75 sm, Nur Qaytaruvchi Tasmali)",
+    "slug": "egiluvchan-yo-l-ustuni-stolbik-75-sm-nur-qaytaruvchi-tasmali-1083",
+    "sku": "NSB-921084",
+    "price": 8,
+    "currency": "USD",
+    "oldPrice": 0,
+    "old_price": 0,
+    "discountPercent": 0,
+    "discount_percent": 0,
+    "category": "Sun‘iy Notekislik & Ustunlar",
+    "category_slug": "suniy-notekislik",
+    "categorySlug": "suniy-notekislik",
+    "department": "yol-harakati",
+    "departmentName": "Yo‘l & Harakat Xavfsizligi",
+    "subcategory": "",
+    "brand": "SafeRoad",
+    "stock": 25,
+    "inStock": true,
+    "in_stock": true,
+    "rating": 5,
+    "reviews_count": 0,
+    "images": [
+      "/uploads/prod-918186_1.jpg"
+    ],
+    "is_bestseller": false,
+    "is_new_arrival": true,
+    "is_weekly_deal": false,
+    "variantLabel": "",
+    "variants": [],
+    "description": "Avtomobil oqimini ajratish va parkovka zonalarini belgilash uchun 75 sm balandlikdagi egiluvchan yo‘l stolbiki. Zarbadan keyin sinmaydi va o‘z holatiga qaytadi.",
+    "specifications": [
+      {
+        "label": "Balandligi",
+        "value": "75 sm"
+      },
+      {
+        "label": "Materiali",
+        "value": "Egiluvchan elastik poliuretan"
+      },
+      {
+        "label": "Nur qaytarish",
+        "value": "Yuqori intensivlikdagi nur qaytaruvchi tasma"
+      },
+      {
+        "label": "Valyuta",
+        "value": "USD ($)"
+      }
+    ],
+    "created_at": "2026-12-02T17:35:21.084Z"
+  },
+  {
+    "_id": "prod_drellar-shurupovyortlar-mahsuloti-1032",
+    "id": "prod_drellar-shurupovyortlar-mahsuloti-1032",
+    "title": "Drellar & Shurupovyortlar Mahsuloti",
+    "slug": "drellar-shurupovyortlar-mahsuloti-1032",
+    "sku": "NSB-921032",
+    "price": 120,
+    "currency": "USD",
+    "oldPrice": 0,
+    "old_price": 0,
+    "discountPercent": 0,
+    "discount_percent": 0,
+    "category": "Drellar & Shurupovyortlar",
+    "category_slug": "drellar-shurupovyort",
+    "categorySlug": "drellar-shurupovyort",
+    "department": "uskunalar",
+    "departmentName": "Asbob-Uskunalar & Qurilish",
+    "subcategory": "",
+    "brand": "Original Brand",
+    "stock": 25,
+    "inStock": true,
+    "in_stock": true,
+    "rating": 5,
+    "reviews_count": 0,
+    "images": [
+      "/uploads/prod-917896_1.jpg"
+    ],
+    "is_bestseller": false,
+    "is_new_arrival": true,
+    "is_weekly_deal": false,
+    "variantLabel": "",
+    "variants": [],
+    "description": "Drellar & Shurupovyortlar Mahsuloti - sertifikatlangan, yuqori chidamli va sifatli mahsulot. Buxoro va butun O‘zbekiston bo‘ylab tezkor yetkazib berish xizmati mavjud.",
+    "specifications": [
+      {
+        "label": "Yo‘nalish",
+        "value": "Asbob-Uskunalar & Qurilish"
+      },
+      {
+        "label": "Toifa",
+        "value": "Drellar & Shurupovyortlar"
+      },
+      {
+        "label": "Brend",
+        "value": "Original Brand"
+      },
+      {
+        "label": "Holati",
+        "value": "Yangi / Kafolatli"
+      },
+      {
+        "label": "Yetkazib berish",
+        "value": "Buxoro va O‘zbekiston bo‘ylab tezkor"
+      },
+      {
+        "label": "Valyuta",
+        "value": "USD ($)"
+      }
+    ],
+    "created_at": "2026-12-02T17:35:21.032Z"
+  },
+  {
+    "_id": "prod_10-kg-75sm-0979",
+    "id": "prod_10-kg-75sm-0979",
+    "title": "10 kg 75sm",
+    "slug": "10-kg-75sm-0979",
+    "sku": "NSB-920979",
+    "price": 3.2,
+    "currency": "USD",
+    "oldPrice": 0,
+    "old_price": 0,
+    "discountPercent": 0,
+    "discount_percent": 0,
+    "category": "Drellar & Shurupovyortlar",
+    "category_slug": "drellar-shurupovyort",
+    "categorySlug": "drellar-shurupovyort",
+    "department": "uskunalar",
+    "departmentName": "Asbob-Uskunalar & Qurilish",
+    "subcategory": "",
+    "brand": "Original Brand",
+    "stock": 25,
+    "inStock": true,
+    "in_stock": true,
+    "rating": 5,
+    "reviews_count": 0,
+    "images": [
+      "/uploads/prod-917931_1.jpg"
+    ],
+    "is_bestseller": false,
+    "is_new_arrival": true,
+    "is_weekly_deal": false,
+    "variantLabel": "",
+    "variants": [],
+    "description": "10 kg 75sm - sertifikatlangan, yuqori chidamli va sifatli mahsulot. Buxoro va butun O‘zbekiston bo‘ylab tezkor yetkazib berish xizmati mavjud.",
+    "specifications": [
+      {
+        "label": "Yo‘nalish",
+        "value": "Asbob-Uskunalar & Qurilish"
+      },
+      {
+        "label": "Toifa",
+        "value": "Drellar & Shurupovyortlar"
+      },
+      {
+        "label": "Brend",
+        "value": "Original Brand"
+      },
+      {
+        "label": "Holati",
+        "value": "Yangi / Kafolatli"
+      },
+      {
+        "label": "Yetkazib berish",
+        "value": "Buxoro va O‘zbekiston bo‘ylab tezkor"
+      },
+      {
+        "label": "Valyuta",
+        "value": "USD ($)"
+      }
+    ],
+    "created_at": "2026-12-02T17:35:20.980Z"
+  },
+  {
     "_id": "prod_egiluvchan-yo-l-ustuni-stolbik-60-sm-nur-qaytaruvchi-tasmali-6310",
     "id": "prod_egiluvchan-yo-l-ustuni-stolbik-60-sm-nur-qaytaruvchi-tasmali-6310",
     "title": "Egiluvchan Yo‘l Ustuni (Stolbik 60 sm, Nur Qaytaruvchi Tasmali)",
