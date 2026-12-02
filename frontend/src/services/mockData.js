@@ -87,6 +87,59 @@ export const defaultCategories = [
 
 export const defaultProducts = [
   {
+    "_id": "prod_egiluvchan-yo-l-ustuni-stolbik-80-sm-nur-qaytaruvchi-tasmali-2229",
+    "id": "prod_egiluvchan-yo-l-ustuni-stolbik-80-sm-nur-qaytaruvchi-tasmali-2229",
+    "title": "Egiluvchan Yo‘l Ustuni (Stolbik 80 sm, Nur Qaytaruvchi Tasmali)",
+    "slug": "egiluvchan-yo-l-ustuni-stolbik-80-sm-nur-qaytaruvchi-tasmali-2229",
+    "sku": "NSB-932229",
+    "price": 12,
+    "currency": "USD",
+    "oldPrice": 0,
+    "old_price": 0,
+    "discountPercent": 0,
+    "discount_percent": 0,
+    "category": "Sun‘iy Notekislik & Ustunlar",
+    "category_slug": "suniy-notekislik",
+    "categorySlug": "suniy-notekislik",
+    "department": "yol-harakati",
+    "departmentName": "Yo‘l & Harakat Xavfsizligi",
+    "subcategory": "",
+    "brand": "SafeRoad",
+    "stock": 25,
+    "inStock": true,
+    "in_stock": true,
+    "rating": 5,
+    "reviews_count": 0,
+    "images": [
+      "/uploads/prod-921273_1.jpg"
+    ],
+    "is_bestseller": false,
+    "is_new_arrival": true,
+    "is_weekly_deal": false,
+    "variantLabel": "",
+    "variants": [],
+    "description": "Avtomobil oqimini ajratish va parkovka zonalarini belgilash uchun 80 sm balandlikdagi egiluvchan yo‘l stolbiki. Zarbadan keyin sinmaydi va o‘z holatiga qaytadi.",
+    "specifications": [
+      {
+        "label": "Balandligi",
+        "value": "80 sm"
+      },
+      {
+        "label": "Materiali",
+        "value": "Egiluvchan elastik poliuretan"
+      },
+      {
+        "label": "Nur qaytarish",
+        "value": "Yuqori intensivlikdagi nur qaytaruvchi tasma"
+      },
+      {
+        "label": "Valyuta",
+        "value": "USD ($)"
+      }
+    ],
+    "created_at": "2026-12-02T17:35:32.229Z"
+  },
+  {
     "_id": "prod_egiluvchan-yo-l-ustuni-stolbik-60-sm-nur-qaytaruvchi-tasmali-2703",
     "id": "prod_egiluvchan-yo-l-ustuni-stolbik-60-sm-nur-qaytaruvchi-tasmali-2703",
     "title": "Egiluvchan Yo‘l Ustuni (Stolbik 60 sm, Nur Qaytaruvchi Tasmali)",
