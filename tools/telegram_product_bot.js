@@ -45,7 +45,7 @@ const BOT_TOKEN = '6814682488:AAEVVON2MzlrCnsT5ru5q5Byepj4HnzzR_w';
 const TELEGRAM_API = `https://api.telegram.org/bot${BOT_TOKEN}`;
 const TELEGRAM_FILE_API = `https://api.telegram.org/file/bot${BOT_TOKEN}`;
 
-const USD_RATE = 12850; // 1 USD = 12,850 UZS
+const USD_RATE = 12100; // 1 USD = 12,100 UZS (100 mingdan kam USD narxlar so'mga o'giriladi)
 
 function getGeminiApiKey() {
   if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY.trim();
@@ -349,10 +349,16 @@ function extractPriceAndTitle(caption = '') {
     if (dollarMatch) {
       const num = parseFloat(dollarMatch[1].replace(',', '.'));
       if (num > 0) {
-        priceUSD = num;
-        price = num;
-        currency = 'USD';
-        rawPriceLabel = `$${num}`;
+        if (num * USD_RATE < 100000) {
+          price = Math.round(num * USD_RATE);
+          currency = 'UZS';
+          rawPriceLabel = `${new Intl.NumberFormat('uz-UZ').format(price)} so'm`;
+        } else {
+          priceUSD = num;
+          price = num;
+          currency = 'USD';
+          rawPriceLabel = `$${num}`;
+        }
         priceSubstr = dollarMatch[0];
         break;
       }
