@@ -435,7 +435,7 @@ export default function ProductDetailPage() {
                       src={img}
                       alt=""
                       onError={(e) => handleImgError(e, img)}
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110 will-change-transform"
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                     />
                   </button>
                 ))}
@@ -502,7 +502,7 @@ export default function ProductDetailPage() {
               title={t('detail.zoom', 'Kattalashtirib ko‘rish (bosilsa to‘liq ekran)')}
             >
               <div
-                className="flex w-full h-full transition-transform duration-500 ease-out will-change-transform"
+                className="flex w-full h-full transition-transform duration-500 ease-out"
                 style={{ transform: `translateX(-${selectedImage * 100}%)` }}
               >
                 {images.map((img, i) => (
@@ -511,12 +511,16 @@ export default function ProductDetailPage() {
                       src={img}
                       alt={`${product.title} ${i + 1}`}
                       onError={(e) => handleImgError(e, img)}
-                      style={{
-                        transform: isZooming && selectedImage === i ? 'scale(1.55)' : 'scale(1)',
-                        transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
-                        transition: isZooming ? 'transform 0.1s ease-out' : 'transform 0.3s ease-out'
-                      }}
-                      className="w-full h-full object-contain will-change-transform"
+                      style={
+                        isZooming && selectedImage === i
+                          ? {
+                              transform: 'scale(1.55)',
+                              transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
+                              transition: 'transform 0.1s ease-out'
+                            }
+                          : undefined
+                      }
+                      className="w-full h-full object-contain"
                     />
                   </div>
                 ))}
