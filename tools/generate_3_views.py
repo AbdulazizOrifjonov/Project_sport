@@ -84,7 +84,22 @@ def make_extra_views(src_img: Image.Image):
         v3_crop = obj.crop((max(0, int(ow * 0.32)), 0, ow, oh))
     v3 = place_on_white_square(v3_crop, 1024, 0.88)
 
-    return v2, v3
+    # View 4: Center / material & texture macro zoom (middle 58% x 58%)
+    cx0, cy0 = int(ow * 0.16), int(oh * 0.18)
+    cx1, cy1 = max(cx0 + 1, int(ow * 0.84)), max(cy0 + 1, int(oh * 0.82))
+    v4_crop = obj.crop((cx0, cy0, cx1, cy1))
+    v4 = place_on_white_square(v4_crop, 1024, 0.90)
+
+    return v2, v3, v4
+
+
+def is_valid_local_or_http(img_url: str) -> bool:
+    if not isinstance(img_url, str) or not img_url.strip():
+        return False
+    if img_url.startswith('/uploads/'):
+        rel = img_url.replace('/uploads/', '')
+        return os.path.exists(os.path.join(UPLOADS_DIR, rel))
+    return img_url.startswith('http')
 
 
 def main():
@@ -97,8 +112,12 @@ def main():
 
     updated = 0
     for p in products:
-        imgs = list(p.get('images') or [])
-        if len(imgs) >= 3 or not imgs:
+        raw_imgs = list(p.get('images') or [])
+        imgs = [u for u in raw_imgs if is_valid_local_or_http(u)]
+        had_broken = len(imgs) != len(raw_imgs)
+        if len(imgs) >= 4 and not had_broken:
+            continue
+        if not imgs:
             continue
 
         first = imgs[0]
@@ -123,17 +142,20 @@ def main():
             print('Skip missing image for:', p['id'], first)
             continue
 
-        v2_img, v3_img = make_extra_views(src_img)
+        v2_img, v3_img, v4_img = make_extra_views(src_img)
         v2_name = f'{stem}-v2.jpg'
         v3_name = f'{stem}-v3.jpg'
+        v4_name = f'{stem}-v4.jpg'
         v2_img.save(os.path.join(UPLOADS_DIR, v2_name), 'JPEG', quality=92)
         v3_img.save(os.path.join(UPLOADS_DIR, v3_name), 'JPEG', quality=92)
+        v4_img.save(os.path.join(UPLOADS_DIR, v4_name), 'JPEG', quality=92)
 
         new_imgs = list(imgs)
-        if len(new_imgs) == 1:
-            new_imgs.extend([f'/uploads/{v2_name}', f'/uploads/{v3_name}'])
-        elif len(new_imgs) == 2:
-            new_imgs.append(f'/uploads/{v3_name}')
+        for cand in [f'/uploads/{v2_name}', f'/uploads/{v3_name}', f'/uploads/{v4_name}']:
+            if len(new_imgs) >= 4:
+                break
+            if cand not in new_imgs:
+                new_imgs.append(cand)
 
         supabase_request(
             f'{sb_url}/rest/v1/products?id=eq.{p["id"]}',
@@ -143,7 +165,7 @@ def main():
         )
         updated += 1
 
-    print(f'DONE! Updated {updated} products to >= 3 matching studio views.')
+    print(f'DONE! Updated {updated} products to >= 4 valid studio views.')
 
 
 if __name__ == '__main__':
